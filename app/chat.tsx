@@ -273,12 +273,7 @@ export default function Chat() {
     return (
       <main className="start">
         <div className="start-inner">
-          <p className="brand">
-            <span className="logo" aria-hidden>
-              <ChatIcon />
-            </span>
-            strangr
-          </p>
+          <p className="brand">strangr</p>
           <h1>Talk to a stranger.</h1>
           <p className="lede">No sign-up, no profile. Say who you are and we&rsquo;ll pair you with someone at random.</p>
 
@@ -310,15 +305,11 @@ export default function Chat() {
   return (
     <div className="chat">
       <header className="bar">
-        <div className={`peer peer-${phase}`}>
-          <span className="avatar" aria-hidden>
-            ?
-          </span>
-          <span className="peer-text">
-            <span className="peer-name">{phase === "waiting" ? "Searching…" : "Stranger"}</span>
-            <span className="status">{status}</span>
-          </span>
-        </div>
+        <span className="brand">strangr</span>
+        <span className={`status status-${phase}`}>
+          <span className="dot" aria-hidden />
+          {status}
+        </span>
         <button className="btn btn-ghost" onClick={leave}>
           Leave
         </button>
@@ -372,33 +363,11 @@ export default function Chat() {
             aria-label="Message"
             autoComplete="off"
           />
-          <button
-            className="btn btn-primary btn-icon"
-            type="submit"
-            disabled={phase !== "chatting" || !draft.trim()}
-            aria-label="Send"
-            title="Send"
-          >
-            <SendIcon />
+          <button className="btn btn-primary" type="submit" disabled={phase !== "chatting" || !draft.trim()}>
+            Send
           </button>
         </form>
       </footer>
     </div>
-  );
-}
-
-function ChatIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
   );
 }
